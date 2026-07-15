@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { formatCurrency } from "@/lib/currency";
+import type { BudgetTransaction } from "@/lib/transactions";
+
+export default function TransactionItem({ item, onDelete }: { item: BudgetTransaction; onDelete: () => void }) {
+  return <article className="rounded-2xl border border-slate-100 bg-white p-4 shadow-[0_8px_28px_rgba(15,23,42,0.045)]"><div className="flex items-start justify-between gap-4"><div className="flex min-w-0 gap-3"><div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-lg font-bold ${item.type === "income" ? "bg-emerald-50 text-emerald-600" : "bg-pink-50 text-pink-600"}`}>{item.title.charAt(0).toUpperCase()}</div><div className="min-w-0"><h2 className="truncate font-semibold text-slate-900">{item.title}</h2><p className="mt-1 text-xs text-slate-500">{item.category} · {new Intl.DateTimeFormat("en-PH", { month: "short", day: "numeric", year: "numeric" }).format(new Date(`${item.date}T00:00:00`))}</p>{item.notes && <p className="mt-1 truncate text-xs text-slate-400">{item.notes}</p>}</div></div><p className={`shrink-0 font-bold tracking-tight ${item.type === "income" ? "text-emerald-600" : "text-slate-900"}`}>{item.type === "income" ? "+" : "−"}{formatCurrency(item.amount)}</p></div><div className="mt-3 flex justify-end gap-4 border-t border-slate-100 pt-3 text-sm"><Link href={`/transactions/${item.id}/edit`} className="font-semibold text-pink-600">Edit</Link><button type="button" onClick={onDelete} className="font-medium text-red-500">Delete</button></div></article>;
+}
