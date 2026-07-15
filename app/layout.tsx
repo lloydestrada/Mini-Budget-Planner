@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chrisan Ira's Budget Planner",
+  title: "Simple Budget Planner",
   description: "A Personal Online or Offline Budget Planner",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "My Budget" },
